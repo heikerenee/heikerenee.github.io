@@ -1,0 +1,831 @@
+<html>
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="content-language" content="en">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Heike Renée de Wit</title>
+  <style type="text/css">
+
+body {
+  background-color: #fff;
+  color: #000;
+  font-family: "times";
+  font-optical-sizing: auto;
+  font-size: 12px;
+}
+
+header{
+  display: grid;
+  grid-template-columns: 600px 300px 300px auto;
+  position: absolute;
+  width: 100%;
+  /*top: 5px;*/
+  left: 5px;
+  text-align: left;
+  background-color: #fff;
+  float: left;
+}
+
+a {
+  cursor: pointer;
+  color: #000;
+  font-family: "times";
+  font-optical-sizing: auto;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  /*overflow: hidden;*/
+}
+
+.filterDiv {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+  background-color: #fff;
+  padding: 5px;
+  position: relative;
+  float: left;
+}
+
+.show {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+  background-color: #fff;
+  padding: 5px;
+  position: relative;
+  float: left;
+  display: none;
+}
+
+.btn {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background-color: transparent;
+  color: #000;
+  font-family: "times";
+  font-optical-sizing: auto;
+  font-size: 12px;
+}
+
+.btn:hover {
+  text-decoration: underline;
+}
+
+.btn.active:hover {
+  text-decoration: underline;
+}
+
+.btn.active {
+  text-decoration: none;
+  color: #000;
+  padding-left: 0px;
+}
+
+div {
+  font-size: 12px;
+}
+
+img{
+  height: 700px;
+  padding-right: 10px;
+  padding-top: 10px;
+}
+
+video {
+  height: 700px;
+  padding-right: 10px;
+  padding-top: 10px;
+}
+
+img:hover {
+    opacity: 0.4;
+    filter: blur(10px);
+    transition: opacity filter.50s ease-in-out;
+    -moz-transition: opacity filter .50s ease-in-out;
+    -webkit-transition: opacity filter .50s ease-in-out;   
+}
+
+footer {
+  display: grid;
+  grid-template-columns: 600px 300px 300px auto;
+  position: fixed;
+  width: 100%;
+  float: left;
+  bottom: 0px;
+  left: 0px;
+  background-color: #fff;
+  color: #000;
+  padding: 10px;
+}
+
+footer div{
+  text-align: left;
+}
+
+iframe{
+  display:block;
+  margin:0 auto;
+  padding-right: 10px;
+}
+
+</style>
+
+<script>
+filterSelection("all")
+function filterSelection(c) {
+  var x, i;
+  x = document.getElementsByClassName("filterDiv");
+  if (c == "all") c = "";
+  // Add the "show" class (display:block) to the filtered elements, and remove the "show" class from the elements that are not selected
+  for (i = 0; i < x.length; i++) {
+    w3RemoveClass(x[i], "show");
+    if (x[i].className.indexOf(c) > -1) w3AddClass(x[i], "show");
+  }
+}
+
+// Show filtered elements
+function w3AddClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+  while (arr1.indexOf(arr2[i]) > -1) {
+      arr1.splice(arr1.indexOf(arr2[i]), 1);
+    }
+  }
+  element.className = arr1.join(" ");
+}
+
+// Hide elements that are not selected
+function w3RemoveClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+    if (arr1.indexOf(arr2[i]) == -1) {
+      element.className += " " + arr2[i];
+    }
+  }
+}
+
+// Add active class to the current control button (highlight it)
+var btns = getElementsByClassName("btn");
+for (var i = 0; i < btns.length; i++) {
+  btns[i].addEventListener("click", function() {
+    var current = document.getElementsByClassName("active");
+    current[0].className = current[0].className.replace(" active", "");
+    this.className += " active";
+  });
+}
+
+//function showHide(){
+//create an object reference to the div containing images
+//var oImageDiv=document.getElementById('myimageDiv')
+//set display to inline if currently none, otherwise to none
+//oImageDiv.style.display=(oImageDiv.style.display=='none')?'inline':'none'
+
+//}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="loader">
+</div>
+
+<div class="container">
+
+<div class="filterDiv Workshop BookSociety">
+   <header>
+    <div>
+      <a href="https://thebooksociety.org" target="_blank">The Book Society</a>
+    </div>
+    <div></div>
+    <div><i>Place naming, World Weaving</i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Workshop')">Workshop (2026)</button>
+    </div>
+  </header>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54130130/original_02dade4a7f27670755dafce61353fd4f.jpg?1796892605?bc=0">
+  </div>
+  <div>
+    <video autoplay loop controls height="700 px" width="auto">
+      <source src="https://attachments.are.na/54129984/b27f378ffbd63a61b653971078c229bd.mp4?1796892157" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+   </div>
+
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129976/original_8822ea7b3fa2b94eac30f142b929ab35.jpg?1796892156?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129975/original_0ba737049fb2e9ab2b8ba1684f3f7c26.jpg?1796892156?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129974/original_a9817de87d1a13af439b7069e7170a4c.jpg?1796892156?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129977/original_3e27264dbda35dc1b1b7869fe6b7ced1.jpg?1796892156?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129978/original_c14e61291a6a0af720e9cb527f440cc3.jpg?1796892156?bc=0">
+  </div>
+   <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129981/original_6461a22baca319e0bc7f45133ec582e8.jpg?1796892157?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129980/original_f415c19bd17d406afb74536bdf6950e8.jpg?1796892157?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129982/original_d40662a4006a9d94853bf010586f0283.jpg?1796892157?bc=0">
+  </div>
+      
+</div>
+
+<div class="filterDiv Workshop Separate_Spaces">
+   <header>
+    <div>
+      <a href="https://separatespaces.kr" target="_blank">Separate Spaces</a>
+    </div>
+    <div></div>
+    <div><i>The Shape of Our Words</i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Workshop')">Workshop (2026)</button>
+    </div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659231/original_1da1a1bd12a02a519b482d4543e2d61b.jpg?1796185956?bc=0" alt="arena">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659232/original_dde6029fb1380bee95a0e0688f866d55.jpg?1796185957?bc=0">
+   </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659233/original_ece17cfe5ac90889a462f840b9ca27a7.jpg?1796185957?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659234/original_b39c22ebb9a5d96576b83b4d69cf5e9a.jpg?1796185957?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659235/original_6d89cb4f0fd52fec22a09f347f6965e8.jpg?1796185958?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659238/original_f4e3ccbc7b0884f8d655f38f209691ed.jpg?1796185959?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659237/original_250458037d22a457beefd119046b87bc.jpg?1796185959?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659236/original_349dda32278e4b63f6cc989fff5ccd74.jpg?1796185958?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659239/original_ad16ccb247e67f1addc26db4ae534843.jpg?1796185959?bc=0">
+  </div>
+</div>
+
+<!--<div class="filterDiv Book_design Ivana">
+<header>
+  <div>Ivana Soyer</div>
+  <div>NL</div>
+  <div><i> <a href="San Serriffe" target="_blank">Ze hebben haar mond gestolen</a></i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book design (2026)</button>
+  </div>
+</header>
+<div>
+  <img src="images/Ivana/1.jpeg">
+</div>
+<div>
+  <img src="images/Ivana/1.jpeg">
+</div>
+<div>
+  <img src="images/Ivana/1.jpeg">
+</div>
+<div>
+  <img src="images/Ivana/1.jpeg">
+</div>
+<div>
+  <img src="images/Ivana/1.jpeg">
+</div>
+</div>-->
+
+
+
+<div class="filterDiv Residency Robida">
+<header>
+  <div>
+  <a href="https://robidacollective.com/community/journal/trees-of-topolo-topolove" target="_blank">Robida</a>
+</div>
+  <div></div>
+  <div><i><a href="https://robidacollective.com/community/journal/trees-of-topolo-topolove" target="_blank">Sensing Soils: Trees of Topolò/Topolove</a></i></div>
+  <div><button class="btn" onclick="filterSelection('Residency')">Residency (2024)</button>
+  </div>
+</header>
+ <div>
+  <iframe src="https://player.vimeo.com/video/1039796555?autopause=0&amp;player_id=0&amp;app_id=58479" width="1262" height="710" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Trees of Topolò /Topolove / Heike Reneé de Wit / Sensing Soils"></iframe>
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659384/original_7aa6cc1b3f9869e035d71223b3dd5fdc.jpg?1796186550?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659385/original_9c0f3c9851e43bf16edeb8d8b7f42be8.jpg?1796186551?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659386/original_78040e0402369a986572850eaecfe79a.jpg?1796186551?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659388/original_36c94bc498cda05815e6f39f7257e2a2.jpg?1796186552?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659389/original_a7cb2c1b3ac8d25a5cbec39cb70e5df2.jpg?1796186552?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659390/original_b77805a70754773c636d2b15792a292e.jpg?1796186553?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659391/original_afbbbdd759e95cd4a0721deabb9542c8.jpg?1796186553?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659392/original_6b4612199694486f3322dfe597b707d3.jpg?1796186553?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659393/original_380fc56dbccc403942361842e899e766.jpg?1796186553?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659394/original_aaece3802d4075acdb822583acf524b8.jpg?1796186554?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659383/original_5b1fc4c84d6aed15aad0d7c1bf4c0959.png?1796186550?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Book_design Log">
+<header>
+  <div>
+    <a href="https://robidacollective.com/publishing/publications/log-notes-on-building-with" target="_blank">Robida,</a> <a href="https://antoniofrederico.com" target="_blank">Antonio Frederico Lasalvia,</a> <a href="https://madalenavidigal.pt" target="_blank">Madalena Vidigal,</a> <a href="https://diogoamaro.com" target="_blank">Diogo Amaro</a>
+  </div>
+  <div></div>
+  <div><i><a href="https://robidacollective.com/publishing/publications/log-notes-on-building-with" target="_blank">Log: Notes on Building-with</a></i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book design (2025)</button>
+  </div>
+</header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659779/original_245cfe058a307747aea115711e810299.png?1796187658?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659781/original_bb408a7219f38db946b9977d530d6302.png?1796187658?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659782/original_858b94f0366746af001f09f299ee1a0e.png?1796187658?bc=0">
+  </div>
+   <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659783/original_766c1aa67c6e92d7602f0c81c2498f28.png?1796187660?bc=0">
+  </div>
+   <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659784/original_b9c667b2a5d656f59f3b110bf0a74aef.png?1796187661?bc=0">
+  </div>
+   <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659785/original_9ae431850975bfd53908fa9bb1478ed9.png?1796187663?bc=0">
+  </div>
+   <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659786/original_22e05d82ded3c511faa56b959697671c.png?1796187662?bc=0">
+   </div>
+   <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659787/original_cc2561db947bb14e6bf2d90c72c8b380.png?1796187662?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Workshop Summer_School">
+<header>
+  <div>
+    <a href="https://robidacollective.com/projects/academy-of-margins/summer-school-of-the-academy-of-margins-2024" target="_blank">Robida</a>
+  </div>
+  <div></div>
+  <div><i><a href="https://robidacollective.com/projects/academy-of-margins/summer-school-of-the-academy-of-margins-2024" target="_blank">Summer School of the Academy of Margins</a></i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Workshop')">Workshop (2024)</button>
+  </div>
+</header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659833/original_d81d334c9c6a432b242fcea16b86ad19.jpg?1796187869?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659834/original_d26af689f9d681272a4f387f8c15b413.jpg?1796187869?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659835/original_6ff89ab3304ae3ba3af913fcabea7d8d.jpg?1796187870?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659836/original_31df0a0992718efd27d772ccfb5c953e.jpg?1796187870?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659837/original_c83119c8429a7872bb4038caec3a9103.jpg?1796187871?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659838/original_e9e87a8c3e5aa52e11bed300bb83f200.jpg?1796187872?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659839/original_d45a052420af09329b26a81a3652fd47.jpg?1796187872?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659840/original_acd2c3608590a5fa77fae5e45b60c796.jpg?1796187873?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659841/original_aaf3cbe7926f33956ec63fc52098cf45.jpg?1796187873?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659842/original_e5553447a2a0daa595a1fafc0a8f865a.jpg?1796187873?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659843/original_af68f1752613f7c2c49883fa2014fb5a.jpg?1796187874?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659844/original_7eec1ff65afe9cd6c358973663424030.jpg?1796187874?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53659845/original_14b42498f3b8a1981cdde82a3f37ff60.jpg?1796187875?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Book_design Lenn">
+<header>
+  <div>
+    <a href="https://www.instagram.com/lenncox/" target="_blank">Lenn Cox</a>
+  </div>
+  <div></div>
+  <div><i>Wandering Our Everyday Ecology</i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book design (2020)</button>
+  </div>
+</header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660058/original_c7592b095f3049d331776adeefc70a30.jpg?1796188489?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660059/original_b19a7318479b068fbbad887a750c9986.jpg?1796188489?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660061/original_bd13318976364e284ffe54b9b91c2405.jpg?1796188490?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660062/original_6b5adb5ac3ca8635f4dcb0b837948758.jpg?1796188490?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660063/original_6479f60c546a953ebad8bef428049a96.jpg?1796188491?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660064/original_a9bc7fee44738644584dd142fada13c6.jpg?1796188491?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660065/original_8fb57d6f135ea6ee6ceac8dfdeab1fd5.jpg?1796188492?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660066/original_815ab8071cd8bf841933b65d7da227b6.jpg?1796188492?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Book_design Weaving_Realities">
+   <header>
+    <div>
+      <a href="https://www.instagram.com/weaving_realities_collective/" target="_blank">Weaving Realities,</a> 
+      <a href="https://www.instagram.com/51personaeproject/" target="_blank">51 Personae</a>
+    </div>
+    <div></div>
+    <div><i>Seed of Memory: Ancestral Recipes</i></div>
+    <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book Design (2021)</button>
+    </div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660156/original_ca374afbd28535d9fde0d4ce5db403e2.jpg?1796188770?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660157/original_41cf060d9fbeb7579a2487c77dfb826a.png?1796188770?bc=0">
+   </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660158/original_67569c3b1a133859a0499ee837c8f00b.png?1796188771?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660159/original_5c0c784ae6aac32ad7da1ce749f797c0.jpg?1796188771?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660160/original_162f44fcaf59b6ecac2f8e7d3ed79c21.jpg?1796188771?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660161/original_5dc43fa0f8126b25bf91bf1788ace46f.png?1796188772?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660162/original_300a6e4dff1014448705f64837b6643d.jpg?1796188772?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660163/original_ea3bc387f43875e32105f1e8e994b3eb.png?1796188772?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660164/original_12c821e7a6161520205f361a8c38e0ff.png?1796188773?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660165/original_c2fd769694206206534706081aad557c.png?1796188773?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Book_design Paratextile_Magazine">
+   <header>
+    <div>
+      <a href="https://www.instagram.com/alevvarisco/" target="_blank">Alessandra Varisco</a>
+    </div>
+    <div></div>
+    <div><i>Paratextile Magazine #01</i></div>
+    <div><button class="btn" onclick="filterSelection('Book_design')">Book Design (2021)</button>
+    </div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660241/original_221b28c68048d5ea0d7c0312859ea627.png?1796188971?bc=0">
+  </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660242/original_f24fe1c284043717fe8cc85fd22b921b.jpg?1796188972?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660247/original_a14b117a5eb2280055b6477dc3fdab7b.jpg?1796188975?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660244/original_866da7795e0f9a2f9cb9f02d7062ce69.jpg?1796188973?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660246/original_1be45484ebe365819dda3a0c9f556a64.jpg?1796188974?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660245/original_ae8c6c99eba8a76ceec312e31506036e.jpg?1796188974?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660248/original_61b2bb69037dc1f693e728877a81c9df.jpg?1796188975?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv NJaCLibrary">
+   <header>
+    <div>
+      <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+    </div>
+    <div></div>
+    <div><i>Zine Library</i></div>
+    <div>Collective Practice (2021-2026)</div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660361/original_76ab966a25ca87b1287a04c134d98b9e.jpg?1796189192?bc=0">
+  </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660362/original_a07cdf530e7fd758114175c2ac2ecc95.jpg?1796189192?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660364/original_18f7dce2938242c3e9de48fe093d254a.jpg?1796189196?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660363/original_2dc441bcd38d543753b6f507843a27a4.png?1796189194?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Bookfair NJaF2023">
+   <header>
+    <div>
+     <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+   </div>
+    <div></div>
+    <div><i><a href="https://www.instagram.com/notjustafair" target="_blank">Not Just a Fair</a></i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Bookfair')">Art Book Fair (2023)</button>
+    </div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660402/original_7cae23a91c4f14470e64f4802c26ccc3.jpg?1796189323?bc=0">
+  </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660403/original_42f1aa993c08c47877b854337e49b6ea.jpg?1796189323?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660404/original_103692b9dce39a4ba85c8e1171527a6e.jpg?1796189323?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660405/original_d5469cb8d7f4c20562eaae796b57e0b9.jpg?1796189323?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660406/original_4733af81ca74895cf8b43313c9902920.jpg?1796189323?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660407/original_1e5e57d65f2ddd3d98d95dc7688ee87b.jpg?1796189323?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Bookfair NJaF2024">
+   <header>
+    <div>
+       <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+    </div>
+    <div></div>
+    <div><i><a href="https://www.instagram.com/notjustafair" target="_blank">Making Manifest: Feminist Publishing Practices</a></i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Bookfair')">Art Book Fair (2024)</button>
+    </div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660501/original_663b927bb98c686bc51189dee8b2b679.jpg?1796189469?bc=0">
+  </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660502/original_aa272e14976468dc9cd882e0ca6ae468.jpg?1796189469?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660503/original_7fd313b27957406395ff7b9f9d957cb9.jpg?1796189469?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660504/original_9271549631ed73cb9758523a838043fa.jpg?1796189469?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660505/original_4af58e0bf601782e2e900d298d1337b8.jpg?1796189469?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660506/original_67cf34b80251f80d76b77c027e7b0bb2.jpg?1796189469?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660507/original_c1d7995c1106312f37b2f4d53abb705d.jpg?1796189469?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660508/original_bc7a7a49dc5b43685523972a4962e7e7.jpg?1796189470?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660509/original_0587cc238c9443d315f0596d8326aeac.jpg?1796189470?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660510/original_360b2a1e41caa542c1b78c44d04288ef.jpg?1796189470?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660511/original_e4a178651089ecac89c8c8d4f9b98c87.jpg?1796189470?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660512/original_41c05125bb07e06a960af4224eb03bbd.jpg?1796189470?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660513/original_da6815ebf13c189e6d03e4c609a3e1bd.jpg?1796189470?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660514/original_f3271577dd6cd1d29fe817b20eadda48.jpg?1796189470?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53660515/original_b06be677c62478e5e415b29181168d1b.jpg?1796189470?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Workshop Book_design NJaCPublications">
+   <header>
+    <div>
+       <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+    </div>
+    <div></div>
+    <div><i>Publications</i></div>
+    <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book Design,</button> 
+    <button class="btn" onclick="filterSelection('Workshop')">Workshop (2024)</button>
+  </div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661023/original_9f82c217c4dec3f3eff1d031545d70e3.jpg?1796190510?bc=0">
+  </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661024/original_75da6f4ddd98a91449c8f2b17b977036.jpg?1796190509?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661025/original_6a9ac7922dfd5f754a2f44e7460eef9c.jpg?1796190509?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661026/original_329ca381c58f99b5fdc72b6304fc8247.jpg?1796190510?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661027/original_2b6aee36ba48226aefb3eeeec4978081.jpg?1796190510?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661028/original_c88c5120245a7fb52902de94c235c128.jpg?1796190511?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661029/original_1d5043105c264c2d140ed3d2cc930f07.jpg?1796190511?bc=0">
+  </div>
+    <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661030/original_36d71f756c8a5ec028041a5ce541d3cc.jpg?1796190511?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661031/original_e2ec9222e511dfbb1749aec5a2ae1678.jpg?1796190511?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661032/original_a939f7e65d6a8436a134cf91f87d8793.jpg?1796190511?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661033/original_b382579c5849cf6bcfeda371dc769f8d.jpg?1796190512?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661034/original_18568f9b6bee80d726f87a040c51f4b2.jpg?1796190512?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661035/original_ca153cc931c3235e31b6d925584d6436.jpg?1796190512?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Bookfair NJaCBookfair">
+   <header>
+    <div>
+       <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+    </div>
+    <div></div>
+    <div><i><a href="https://www.instagram.com/ghentartbookfair" target="_blank">Ghent Bookfair (BE)</a> <a href="https://www.instagram.com/utlbookfair" target="_blank">Under The Leaf (FI)</a></i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Bookfair')">Book Fairs (2024)</button>
+    </div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661141/original_710234044e7fbf2529efef671eef7c27.jpg?1796190704?bc=0">
+  </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661140/original_ab5d575b4adf38d84a59c5649aacd6b7.jpg?1796190704?bc=0">
+  </div>
+      <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661150/original_e5338ce09fd06927e341cf4af73fcc9b.png?1796190710?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661142/original_1d9e50a43d6f4d0a8d83fcd2e1a84123.jpg?1796190705?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Readers Teaching">
+    <header>
+    <div><a href="https://artez.nl/en" target="_blank">ArtEZ University of the Arts</a></div>
+    <div></div>
+    <div><i>Readers</i></div>
+    <div><button class="btn" onclick="filterSelection('Teaching')">Teaching: Theory and Context Y1 (2024-2026) & Y2 (2026)</button></div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129909/original_6a3babb6b792ae3142d4c76d7dfde859.png?1796891919?bc=0">
+  </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129906/original_b813cf9c64c5cfe6e8db926abb5011ec.png?1796891910?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129905/original_962082243a7c555a7ebe6ca17d681bde.png?1796891909?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/54129907/original_06eecd2d7c1f7af5a90fe4e3b7f5128d.png?1796891911?bc=0">
+  </div>
+</div>
+
+<div class="filterDiv Teaching Frankenzine">
+    <header>
+    <div><a href="https://artez.nl/en" target="_blank">ArtEZ University of the Arts</a></div>
+    <div></div>
+    <div><i>Frankenzines (2025, 2026)</i></div>
+    <div><button class="btn" onclick="filterSelection('Teaching')">Teaching: Theory and Design History (2024–2026)</button></div>
+  </header>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661219/original_921ac393b635b3171f3db29afbabdd75.png?1796190789?bc=0">
+  </div>
+  <div>
+     <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661220/original_03e1d8be7891ca658d8bdb7f2466d369.png?1796190790?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661221/original_a61388c97b19b72230c2bf2770dba916.png?1796190789?bc=0">
+  </div>
+  <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661222/original_7134854f3c21e1635f25b11816621c39.png?1796190790?bc=0">
+  </div>
+   <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661223/original_d3904cf524457eda536ef7066ed9d5db.jpg?1796190790?bc=0">
+  </div>
+   <div>
+    <img src="https://d2w9rnfcy7mm78.cloudfront.net/53661224/original_975aaf974a193385832967e28e182741.jpg?1796190790?bc=0">
+  </div>
+</div>
+
+
+<footer>
+<div>
+<button class="btn active" onclick="filterSelection('all')">Heike Renée de Wit © 2026</button>
+</div>
+<div>
+ <a href="index_list.html">List view</a>
+</div>
+<div>
+  <a href="About.html">About</a>
+</div>
+<div>
+  <a href="files/CV_HeikeReneedeWit2026.pdf" target="_blank" download="CV_HeikeReneedeWit2026">
+CV</a>
+</div>
+</footer>
+
+</body>
+</html>

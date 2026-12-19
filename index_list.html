@@ -1,0 +1,527 @@
+<html>
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="content-language" content="en">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Heike Renée de Wit</title>
+  <style type="text/css">
+
+body {
+  background-color: #fff;
+  color: #000;
+  font-family: "times";
+  font-optical-sizing: auto;
+  font-size: 12px;
+}
+
+header{
+  display: grid;
+  grid-template-columns: 600px 300px 300px 200px;
+  position: absolute;
+  width: 100%;
+  /*top: 5px;*/
+  left: 4px;
+  text-align: left;
+  background-color: #fff;
+}
+
+a {
+  cursor: pointer;
+  color: #000;
+  font-family: "times";
+  font-optical-sizing: auto;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  /*overflow: hidden;*/
+}
+
+.filterDiv {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+  background-color: #fff;
+  padding: 5px;
+  position: relative;
+  padding-top: 20px;
+  padding-bottom: 10px;
+}
+
+.show {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+  background-color: #fff;
+  padding: 5px;
+  position: relative;
+  display: none;
+}
+
+.btn {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+  background-color: transparent;
+  color: #000;
+  padding-left: 0px;
+  padding-right: 2px;
+  text-align: left;
+  font-family: "times";
+  font-optical-sizing: auto;
+  font-size: 12px;
+}
+
+.btn:hover {
+  text-decoration: underline;
+}
+
+.btn.active:hover {
+  text-decoration: underline;
+}
+
+.btn.active {
+  text-decoration: none;
+  color: #000;
+}
+
+div {
+  font-size: 12px;
+}
+
+img{
+  height: 700px;
+  padding-right: 10px;
+  padding-top: 10px;
+}
+
+img:hover {
+    opacity: 0.4;
+    filter: blur(10px);
+    transition: opacity filter.50s ease-in-out;
+    -moz-transition: opacity filter .50s ease-in-out;
+    -webkit-transition: opacity filter .50s ease-in-out;   
+}
+
+footer {
+  /*display: grid;
+  grid-template-columns: 600px 300px 300px auto;
+  position: absolute;
+  width: 100%;
+  height: 20px;
+  float: left;
+  bottom: 0px;
+  left: 0px;
+  background-color: #fff;
+  color: #000;
+  padding: 10px;
+  border-top: solid 0.25px #000;*/
+  display: grid;
+  grid-template-columns: 600px 300px 300px auto;
+  position: fixed;
+  width: 100%;
+  float: left;
+  bottom: 0px;
+  left: 1px;
+  background-color: #fff;
+  color: #000;
+  padding: 10px;
+}
+
+footer div{
+  text-align: left;
+}
+
+</style>
+
+<script>
+filterSelection("all")
+function filterSelection(c) {
+  var x, i;
+  x = document.getElementsByClassName("filterDiv");
+  if (c == "all") c = "";
+  // Add the "show" class (display:block) to the filtered elements, and remove the "show" class from the elements that are not selected
+  for (i = 0; i < x.length; i++) {
+    w3RemoveClass(x[i], "show");
+    if (x[i].className.indexOf(c) > -1) w3AddClass(x[i], "show");
+  }
+}
+
+// Show filtered elements
+function w3AddClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+  while (arr1.indexOf(arr2[i]) > -1) {
+      arr1.splice(arr1.indexOf(arr2[i]), 1);
+    }
+  }
+  element.className = arr1.join(" ");
+}
+
+// Hide elements that are not selected
+function w3RemoveClass(element, name) {
+  var i, arr1, arr2;
+  arr1 = element.className.split(" ");
+  arr2 = name.split(" ");
+  for (i = 0; i < arr2.length; i++) {
+    if (arr1.indexOf(arr2[i]) == -1) {
+      element.className += " " + arr2[i];
+    }
+  }
+}
+
+// Add active class to the current control button (highlight it)
+var btns = getElementsByClassName("btn");
+for (var i = 0; i < btns.length; i++) {
+  btns[i].addEventListener("click", function() {
+    var current = document.getElementsByClassName("active");
+    current[0].className = current[0].className.replace(" active", "");
+    this.className += " active";
+  });
+}
+</script>
+
+</head>
+
+<body>
+<div class="container">
+
+<div class="filterDiv Book_design Openboek">
+   <header>
+    <div>
+      <a href="http://openboek.info" target="_blank">Openboek</a>
+    </div>
+    <div>KR</div>
+    <div><i><a href="https://www.instagram.com/p/DgMCWOjEx34/?dmpr=Y2x0Y3Frd2ZuOTJv" target="_blank">Musinsa Standard #06 Jeju issue</a></i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Book_design')">Magazine (2026)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Workshop Book_Society">
+   <header>
+    <div>
+      <a href="https://thebooksociety.org" target="_blank">The Book Society</a>
+    </div>
+    <div>KR</div>
+    <div><i>Place-naming, World-weaving</i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Workshop')">Workshop (2026)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Workshop Separate_Spaces">
+   <header>
+    <div>
+      <a href="https://separatespaces.kr" target="_blank">Separate Spaces</a>
+    </div>
+    <div>KR</div>
+    <div><i>The Shape of Our Words</i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Workshop')">Workshop (2026)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Book_design Ivana">
+<header>
+  <div><a href="https://www.instagram.com/ivanasoyer?cnvx=d2g2YXU5cXAwYzlj" target="_blank">Ivana Soyer</a></div>
+  <div>NL</div>
+  <div><i><a href="https://san-serriffe.com/product/ivana-soyer-ze-hebben-haar-mond-gestolen" target="_blank">Ze hebben haar mond gestolen</a></i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book design (2026)</button>
+  </div>
+</header>
+</div>
+
+<div class="filterDiv Teaching Y2">
+<header>
+  <div><a href="https://artez.nl/en" target="_blank">ArtEZ University of the Arts,</a> <a href="https://donnaverheijden.nl" target ="_blank">Donna Verheijden</a></div>
+  <div>NL</div>
+  <div><i> <a href="Instagram" target="_blank">La Jetée (1953)</a></i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Teaching')">Lecturer Theory and Context (2026)</button>
+  </div>
+</header>
+</div>
+
+<div class="filterDiv Teaching Frankenzine">
+  <header>
+    <div><a href="https://artez.nl/en" target="_blank">ArtEZ University of the Arts</a></div>
+    <div>NL</div>
+    <div><i>Frankenzines (2025, 2026)</i></div>
+    <div>
+    <button class="btn" onclick="filterSelection('Teaching')" style="text-align:left">Lecturer Theory and Design History <br>
+    (2024–2026)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Exhibition Residency">
+  <header>
+    <div>
+      <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective,</a>
+       <a href="https://www.instagram.com/rizqita.jpg/" target="_blank">Rizqita Naherta,</a>
+      <a href="https://www.instagram.com/anticapitalipstick/" target="_blank">Rots,</a> 
+      <a href="https://www.instagram.com/sssunflowersssoup/" target="_blank">Sunflower Soup</a>
+    </div>
+    <div>NL, ID, CN, IT, TR</div>
+    <div><a href="https://plaatsmaken.nl/en-eu/agenda/ploegendienst4" target="_blank">Plaatsmaken & H0ha present: sWiTCH</a></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Residency')">Residency,</button> 
+      <button class="btn" onclick="filterSelection('Exhibition')">Group exhibition (2025)</button> 
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Robida Residency">
+<header>
+  <div><a href="https://robidacollective.com/community/journal/trees-of-topolo-topolove" target="_blank">Robida</a></div>
+  <div>IT/SI</div>
+  <div><i><a href="https://robidacollective.com/community/journal/trees-of-topolo-topolove" target="_blank">Sensing Soils: Trees of Topolò/Topolove</a></i></div>
+  <div><button class="btn" onclick="filterSelection('Residency')">Residency (2024)</button></div>
+</header>
+</div>
+
+
+<div class="filterDiv Book_design Log">
+<header>
+  <div>
+    <a href="https://robidacollective.com/publishing/publications/log-notes-on-building-with" target="_blank">Robida,</a> <a href="https://antoniofrederico.com" target="_blank">Antonio Frederico Lasalvia,</a> <a href="https://madalenavidigal.pt" target="_blank">Madalena Vidigal,</a> <a href="https://diogoamaro.com" target="_blank">Diogo Amaro</a>
+  </div>
+  <div>IT/SI</div>
+  <div><i> <a href="https://robidacollective.com/publishing/publications/log-notes-on-building-with" target="_blank">Log: Notes on Building-with</a></i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book design (2025)</button>
+  </div>
+</header>
+</div>
+
+<div class="filterDiv Workshop Summer_School">
+<header>
+  <div><a href="https://robidacollective.com/projects/academy-of-margins/summer-school-of-the-academy-of-margins-2024" target="_blank">Robida</a></div>
+  <div>IT/SI</div>
+  <div><i><a href="https://robidacollective.com/projects/academy-of-margins/summer-school-of-the-academy-of-margins-2024" target="_blank">Summer School of the Academy of Margins</a></i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Workshop')">Workshop (2024)</button>
+  </div>
+</header>
+</div>
+
+<div class="filterDiv Book_design Lenn">
+<header>
+  <div>
+    <a href="https://www.instagram.com/lenncox/" target="_blank">Lenn Cox</a>
+  </div>
+  <div>NL</div>
+  <div><i>Wandering Our Everyday Ecology</i></div>
+  <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book design (2020)</button>
+  </div>
+</header>
+</div>
+
+<div class="filterDiv Book_design Weaving_Realities">
+   <header>
+    <div>
+      <a href="https://www.instagram.com/weaving_realities_collective/" target="_blank">Weaving Realities,</a> 
+      <a href="https://www.instagram.com/51personaeproject/" target="_blank">51 Personae</a>
+    </div>
+    <div>NL, CN, MX</div>
+    <div><i>Seed of Memory: Ancestral Recipes</i></div>
+    <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book Design (2021)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Book_design Paratextile_Magazine">
+   <header>
+    <div>
+      <a href="https://www.instagram.com/alevvarisco/" target="_blank">Alessandra Varisco</a>
+    </div>
+    <div>IT</div>
+    <div><i>Paratextile Magazine #01</i></div>
+    <div><button class="btn" onclick="filterSelection('Book_design')">Book Design (2021)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv NJaCLibrary">
+   <header>
+    <div>
+      <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+    </div>
+    <div>NL, CN, IT, AR, KR, TR</div>
+    <div><i>Zine Library</i></div>
+    <div>Collective ractice (2021-2026)</div>
+  </header>
+</div>
+
+<div class="filterDiv Bookfair NJaF2023">
+   <header>
+    <div>
+     <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+   </div>
+    <div>NL, CN, IT, AR, KR, TR</div>
+    <div><i><a href="https://www.instagram.com/notjustafair" target="_blank">Not Just a Fair</a></i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Bookfair')">Art Book Fair (2023)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Bookfair NJaF2024">
+   <header>
+    <div>
+       <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+    </div>
+    <div>NL, CN, IT, AR, KR, TR</div>
+    <div><i><a href="https://www.instagram.com/notjustafair" target="_blank">Making Manifest: Feminist Publishing Practices</a></i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Bookfair')">Art Book Fair (2024)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Workshop Book_design NJaCPublications">
+   <header>
+    <div>
+       <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+    </div>
+    <div>NL, CN, IT, AR, KR, TR</div>
+    <div><i>Publications</i></div>
+    <div>
+    <button class="btn" onclick="filterSelection('Book_design')">Book Design,</button> <button class="btn" onclick="filterSelection('Workshop')" style="padding-left:0px">Workshop (2024)</button>
+  </div>
+  </header>
+</div>
+
+<div class="filterDiv Bookfair NJaCBookfair">
+   <header>
+    <div>
+       <a href="https://www.instagram.com/not.just.a.collective/" target="_blank">Not Just a Collective</a>
+    </div>
+    <div>NL, CN, IT, AR, KR, TR</div>
+    <div><i><a href="https://www.instagram.com/ghentartbookfair" target="_blank">Ghent Art Book fair (BE)</a> <a href="https://www.instagram.com/utlbookfair" target="_blank">Under The Leaf (FI)</a></i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Bookfair')">Book Fairs (2024)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Writing">
+  <header>
+    <div>Self-published</div>
+    <div>WEB</div>
+    <div><i><a href="https://on.soundcloud.com/0R5YDhzp8C9UdQYH5i" target="_blank">Paratext Podcast: Notes on Becoming</a></i></div>
+    <div>Writing (2023)</div>
+  </header>
+</div>
+
+<div class="filterDiv Teaching Workshop ArtEZ">
+  <header>
+    <div><a href="https://artez.nl/en" target="_blank">ArtEZ University of the Arts</a></div>
+    <div>NL</div>
+    <div><i>Materiality is Pow(d)er... A Stone Who is Thrown</i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Teaching')">Guest lecturer,</button> <button class="btn" onclick="filterSelection('Workshop')">10 Workshops (2024)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Teaching Workshop ArtEZ">
+  <header>
+    <div><a href="https://artez.nl/en" target="_blank">ArtEZ University of the Arts</a></div>
+    <div>NL</div>
+    <div><i>Tools are Power–Power Tools</i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Teaching')">Guest lecturer,</button> <button class="btn" onclick="filterSelection('Workshop')">8 Workshops (2023)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Interview">
+  <header>
+    <div><a href="https://www.uu.nl/staff/KCThiele" target="_blank">Kathrin Thiele,</a> 
+      <a href="https://www.uu.nl/staff/IHHansen" target="_blank">Ida Hanssen</a>
+    </div>
+    <div>WEB</div>
+    <div><i><a href="https://relationalmattersarchive.nl/conversations" target="_blank">Relation(al) Matters Archive</a></i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Teaching')">Interview (2022)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Teaching Lecture">
+  <header>
+    <div><a href="https://www.instagram.com/guusjedb?bqrl=M2ZwajR2ZnV6eHg0" target="_blank">Guusje de Bruin,</a> <a href="https://www.instagram.com/sarah_kerbosch?avpt=enJ6M3J1djBqcjhn" target="_blank">Sarah Kerbosch</a></div>
+    <div>NL</div>
+    <div><i>Dit is Geen Ondergoed Collectie: Beweging en Gender</i></div>
+    <div>
+      <button class="btn" onclick="filterSelection('Teaching')">Lecture (2021)</button>
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Public CC">
+  <header>
+    <div>CC: Invites 
+    <a href="https://www.lorainefurter.net/en" target="_blank">Loraine Furter,</a> 
+    <a href="https://www.instagram.com/galleycopyshoppe/" target="_blank">Clara Balaguer, </a>
+    <a href="https://www.charlotterohde.de/" target="_blank">Charlotte Rohde,</a> 
+    <a href="https://lulinl.com" target="_blank">Lu Lin, </a>
+    <a href="https://ana-navas.net" target="_blank">Ana Navas & </a>
+    <a href="hhttps://milalanfermeijer.com" target="_blank">Mila Lanfermeijer,</a> 
+    <a href="https://www.leoniegores.com" target="_blank">LG & </a>
+    <a href="instagram" target="_blank">AUCO</a></div>
+    <div>NL</div>
+    <div><i>CC: What is Present?</i></div>
+    <div>
+      Public interview and lecture series (2021)
+    </div>
+  </header>
+</div>
+
+<div class="filterDiv Exhibition Reader" style="padding-bottom: 50px">
+  <header>
+    <div><a href="https://www.instagram.com/hetresort?avpt=c3U0bnVjbGI4bDJu" target="_blank">Het Resort,</a> <a href="https://www.instagram.com/meganbruinen/" target="_blank">Megan Bruinen,</a> <a href="https://www.instagram.com/nadinereneeborst" target="_blank">Nadine Renée Borst (cur.)</a></div>
+    <div>NL</div>
+    <div><i>Safe Crash</i></div>
+    <div>
+      Reader, <button class="btn" onclick="filterSelection('Exhibition')">Group exhibition (2020)</button>
+    </div>
+  </header>
+</div>
+
+</div>
+
+<footer>
+<div>
+<button class="btn active" onclick="filterSelection('all')">Heike Renée de Wit © 2026</button>
+</div>
+<div>
+ <a href="index.html">Image view</a>
+</div>
+<div>
+  <a href="About.html">About</a>
+</div>
+<div>
+  <a href="files/CV_HeikeReneedeWit2026.pdf" target="_blank" download="CV_HeikeReneedeWit2026">
+CV</a>
+</div>
+</footer>
+
+</body>
+</html>
